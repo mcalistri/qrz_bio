@@ -17,6 +17,14 @@
       margin: 0 0 12px 0;
       text-align: left;
     }
+
+    /* Ingrandisce il testo solo su smartphone per pareggiare il Font Boosting di QRZ */
+    @media (hover: none) and (pointer: coarse) {
+      html, body {
+        font-size: 27px;
+        line-height: 1.45;
+      }
+    }
   </style>
 </head>
 <body>
