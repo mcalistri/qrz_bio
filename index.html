@@ -17,14 +17,6 @@
       margin: 0 0 12px 0;
       text-align: left;
     }
-
-    /* Ingrandisce il testo solo su smartphone per pareggiare il Font Boosting di QRZ */
-    @media (hover: none) and (pointer: coarse) {
-      html, body {
-        font-size: 27px;
-        line-height: 1.45;
-      }
-    }
   </style>
 </head>
 <body>
@@ -36,6 +28,15 @@
 
   <script>
     (function() {
+      // Rileva se siamo su cellulare/tablet e ingrandisce il font per pareggiare QRZ
+      var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 0 && window.innerWidth < 1024);
+      if (isMobile) {
+        document.documentElement.style.fontSize = "26px";
+        document.body.style.fontSize = "26px";
+        document.body.style.lineHeight = "1.4";
+      }
+
+      // Calcolo automatico anni e mesi
       var start = new Date(1982, 6, 10);
       var now = new Date();
       var years = now.getFullYear() - start.getFullYear();
